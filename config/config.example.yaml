@@ -1,0 +1,40 @@
+# 股票分析系统配置
+# 请复制此文件为 config.yaml 并填写实际值
+
+# 飞书配置
+feishu:
+  app_id: ""  # 飞书应用App ID
+  app_secret: ""  # 飞书应用App Secret
+  chat_id: ""  # 群ID，用于主动推送消息到群（可选）
+
+# 推送时间配置 (北京时间)
+push_time:
+  pre_market: "09:15"   # 盘前推送时间
+  after_close: "15:15"  # 盘后推送时间
+
+# 数据源配置
+data_source:
+  akshare_priority: true   # 优先使用AkShare
+  tushare_token: ""       # Tushare Token (可选)
+
+# 自选股配置
+watchlist:
+  - "000001"  # 平安银行
+  - "600519"  # 贵州茅台
+  # 添加更多股票代码
+
+# 预警配置
+alert:
+  price_change_threshold: 0.05  # 涨跌幅预警阈值 (5%)
+  enabled: false                  # 是否启用实时预警
+
+# 日志配置
+log:
+  level: "INFO"
+  rotation: "00:00"  # 每天零点轮转
+  retention: "30 days"
+
+# 服务器配置
+server:
+  host: "0.0.0.0"
+  port: 5000  # Webhook服务端口，需在云服务器防火墙开放
